@@ -1,30 +1,22 @@
-a = "Ali"
-b = 4
-c = 15000
-d = b * c
-if d > 50000:
-    e = d * 10 / 100
-else:
-    e = 0
-f = d - e
-print(a, b, c, d, e, f)
-g = "Sara"
-h = 3
-i = 18000
-j = h * i
-if j > 50000:
-    k = j * 10 / 100
-else:
-    k = 0
-l = j - k
-print(g, h, i, j, k, l)
-m = "Omar"
-n = 2
-o = 12000
-p = n * o
-if p > 50000:
-    q = p * 10 / 100
-else:
-    q = 0
-r = p - q
-print(m, n, o, p, q, r)
+
+def calculate_bill(name, quantity, price):
+    total = quantity * price
+
+    if total > 50000:
+        discount = total * 0.10
+    else:
+        discount = 0
+
+    final_amount = total - discount
+
+    print(name, quantity, price, total, discount, final_amount)
+
+
+customers = [
+    ("Ali", 4, 15000),
+    ("Sara", 3, 18000),
+    ("Omar", 2, 12000)
+]
+
+for name, quantity, price in customers:
+    calculate_bill(name, quantity, price)
